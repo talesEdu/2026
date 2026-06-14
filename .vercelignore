@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+node_modules
+dist
+installer
+backups
+data
+server.out.log
+server.err.log
+*.bat
+*.ps1

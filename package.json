@@ -1,0 +1,12 @@
+{
+  "name": "grupo-moreira",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema local de gestao para assistencia tecnica com PostgreSQL.",
+  "dependencies": {
+    "pg": "^8.16.3"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}

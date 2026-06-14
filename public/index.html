@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grupo Moreira | Assistencia Tecnica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <p class="eyebrow">Acesso seguro</p>
+      <h1>Grupo Moreira</h1>
+      <p class="login-copy">Entre com seu usuario para acessar os modulos liberados para seu perfil.</p>
+      <form id="login-form" class="login-form">
+        <input name="username" placeholder="Usuario" required>
+        <input name="password" type="password" placeholder="Senha" required>
+        <button type="submit" class="primary">Entrar</button>
+      </form>
+      <p id="login-error" class="error-text"></p>
+    </div>
+  </div>
+
+  <div class="app-shell app-hidden" id="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">GM</span>
+        <div>
+          <strong>Grupo Moreira</strong>
+          <p>Assistencia Tecnica</p>
+        </div>
+      </div>
+
+      <div class="session-card">
+        <strong id="session-name">-</strong>
+        <p id="session-role">-</p>
+        <button id="logout-button" class="ghost-button" type="button">Sair</button>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-link active" data-section="dashboard">Dashboard</button>
+        <button class="nav-link" data-section="empresa">Empresa</button>
+        <button class="nav-link" data-section="clientes">Clientes</button>
+        <button class="nav-link" data-section="tecnicos">Tecnicos</button>
+        <button class="nav-link" data-section="equipamentos">Equipamentos</button>
+        <button class="nav-link" data-section="ordens">Ordens de Servico</button>
+        <button class="nav-link" data-section="financeiro">Financeiro</button>
+        <button class="nav-link" data-section="notas">Notas de Entrada</button>
+        <button class="nav-link" data-section="repasses">Repasses</button>
+        <button class="nav-link" data-section="usuarios">Usuarios</button>
+      </nav>
+
+      <div class="sidebar-card">
+        <p class="eyebrow">Resumo rapido</p>
+        <h3 id="sidebar-open-orders">0 ordens abertas</h3>
+        <p id="sidebar-finance-balance">Saldo operacional R$ 0,00</p>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Painel operacional</p>
+          <h1>Controle completo da assistencia tecnica</h1>
+          <p>Cadastre clientes, tecnicos e equipamentos, acompanhe ordens de servico, financeiro e repasses em um unico lugar.</p>
+        </div>
+        <div class="hero-highlight">
+          <span>Indicador do mes</span>
+          <strong id="hero-month-revenue">R$ 0,00</strong>
+          <small>Faturamento em ordens finalizadas</small>
+          <small id="server-status">Conectando ao servidor...</small>
+        </div>
+      </header>
+
+      <section id="dashboard" class="section active">
+        <div class="panel">
+          <div class="table-actions">
+            <input id="dashboard-filter-inicio" type="date">
+            <input id="dashboard-filter-fim" type="date">
+          </div>
+        </div>
+        <div class="kpi-grid" id="kpi-grid"></div>
+        <div class="dashboard-grid">
+          <article class="panel chart-panel">
+            <div class="panel-header"><div><p class="eyebrow">Pizza</p><h2>Status das ordens</h2></div></div>
+            <div class="donut-wrapper">
+              <svg viewBox="0 0 42 42" class="donut-chart" id="status-donut"></svg>
+              <div class="chart-legend" id="status-legend"></div>
+            </div>
+          </article>
+          <article class="panel chart-panel">
+            <div class="panel-header"><div><p class="eyebrow">Barras</p><h2>Receita por categoria</h2></div></div>
+            <div class="bar-chart" id="category-bars"></div>
+          </article>
+          <article class="panel chart-panel">
+            <div class="panel-header"><div><p class="eyebrow">Linha</p><h2>Fluxo dos ultimos 6 meses</h2></div></div>
+            <svg viewBox="0 0 400 220" class="line-chart" id="revenue-line"></svg>
+          </article>
+          <article class="panel chart-panel">
+            <div class="panel-header"><div><p class="eyebrow">Circulos</p><h2>Saude financeira</h2></div></div>
+            <div class="radial-grid" id="radial-metrics"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="empresa" class="section">
+        <div class="panel panel-form">
+          <div class="panel-header"><div><p class="eyebrow">Parametros</p><h2>Cadastro da empresa</h2></div></div>
+          <form id="empresa-form" class="form-grid">
+            <input name="razaoSocial" placeholder="Razao social" required>
+            <input name="nomeFantasia" placeholder="Nome fantasia">
+            <input name="documento" placeholder="CNPJ">
+            <input name="telefone" placeholder="Telefone">
+            <input name="email" type="email" placeholder="E-mail">
+            <input name="cidade" placeholder="Cidade">
+            <input name="aliquotaImposto" type="number" min="0" step="0.01" placeholder="Aliquota de imposto (%)">
+            <textarea name="endereco" placeholder="Endereco da empresa"></textarea>
+            <button type="submit" class="primary">Salvar cadastro</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="clientes" class="section">
+        <div class="panel panel-form">
+          <div class="panel-header"><div><p class="eyebrow">Cadastro</p><h2>Clientes</h2></div></div>
+          <form id="cliente-form" class="form-grid">
+            <input name="nome" placeholder="Nome do cliente" required>
+            <input name="telefone" placeholder="Telefone" required>
+            <input name="email" type="email" placeholder="E-mail">
+            <input name="documento" placeholder="CPF ou CNPJ">
+            <input name="cidade" placeholder="Cidade">
+            <input name="rota" placeholder="Rota">
+            <input name="endereco" placeholder="Endereco">
+            <button type="submit" class="primary">Salvar registro</button>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="table-actions"><input id="cliente-search" placeholder="Buscar cliente"></div>
+          <div class="table-wrap"><table><thead><tr><th>Nome</th><th>Contato</th><th>Documento</th><th>Cidade</th><th>Rota</th><th>Acoes</th></tr></thead><tbody id="clientes-table"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="tecnicos" class="section">
+        <div class="panel panel-form">
+          <div class="panel-header"><div><p class="eyebrow">Cadastro</p><h2>Tecnicos</h2></div></div>
+          <form id="tecnico-form" class="form-grid">
+            <input name="nome" placeholder="Nome do tecnico" required>
+            <input name="telefone" placeholder="Telefone" required>
+            <input name="especialidade" placeholder="Especialidade">
+            <input name="percentual" type="number" min="0" max="100" step="0.01" placeholder="% de repasse" required>
+            <input name="pix" placeholder="Chave PIX">
+            <button type="submit" class="primary">Salvar registro</button>
+          </form>
+        </div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Tecnico</th><th>Especialidade</th><th>Repasse</th><th>Contato</th><th>Acoes</th></tr></thead><tbody id="tecnicos-table"></tbody></table></div></div>
+      </section>
+
+      <section id="equipamentos" class="section">
+        <div class="panel panel-form">
+          <div class="panel-header"><div><p class="eyebrow">Cadastro</p><h2>Equipamentos</h2></div></div>
+          <form id="equipamento-form" class="form-grid">
+            <select name="clienteId" id="equipamento-cliente" required></select>
+            <input name="tipo" placeholder="Tipo do equipamento" required>
+            <input name="marca" placeholder="Marca">
+            <input name="modelo" placeholder="Modelo">
+            <input name="serie" placeholder="Numero de serie">
+            <textarea name="defeito" placeholder="Defeito relatado"></textarea>
+            <button type="submit" class="primary">Salvar registro</button>
+          </form>
+        </div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Equipamento</th><th>Cliente</th><th>Marca / Modelo</th><th>Defeito</th><th>Acoes</th></tr></thead><tbody id="equipamentos-table"></tbody></table></div></div>
+      </section>
+
+      <section id="ordens" class="section">
+        <div class="panel panel-form">
+          <div class="panel-header"><div><p class="eyebrow">Lancamento</p><h2>Ordens de servico</h2></div></div>
+          <form id="ordem-form" class="form-grid">
+            <input id="ordem-form-filter-cliente" placeholder="Filtrar equipamentos por cliente">
+            <input id="ordem-form-filter-equipamento" placeholder="Filtrar por equipamento">
+            <div></div>
+            <select name="equipamentoId" id="ordem-equipamento" required></select>
+            <select name="tecnicoId" id="ordem-tecnico" required></select>
+            <select name="status" required>
+              <option value="Orcamento">Orcamento</option>
+              <option value="Aberta">Aberta</option>
+              <option value="Em andamento">Em andamento</option>
+              <option value="Aguardando peca">Aguardando peca</option>
+              <option value="Finalizada">Finalizada</option>
+              <option value="Entregue">Entregue</option>
+            </select>
+            <input name="categoria" placeholder="Categoria do servico" required>
+            <input name="valorServico" type="number" step="0.01" min="0" placeholder="Valor do servico" required>
+            <input name="valorPecaTecnico" type="text" inputmode="decimal" placeholder="Valor peca">
+            <input name="custoPecaTecnico" type="text" inputmode="decimal" placeholder="Custo peca tecnico">
+            <input name="valorPecaEmpresa" type="text" inputmode="decimal" placeholder="Custo peca empresa">
+            <input name="dataEntrada" type="date" required>
+            <input name="previsao" type="date">
+            <textarea name="descricaoPecas" placeholder="Descricao das pecas trocadas"></textarea>
+            <textarea name="descricao" placeholder="Descricao do servico"></textarea>
+            <button type="submit" class="primary">Salvar registro</button>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="table-actions">
+            <input id="ordem-filter-cliente" placeholder="Consultar por cliente">
+            <input id="ordem-filter-equipamento" placeholder="Consultar por equipamento">
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>OS</th><th>Cliente</th><th>Equipamento</th><th>Tecnico</th><th>Status</th><th>Total</th><th>Repasse</th><th>Acoes</th></tr></thead><tbody id="ordens-table"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="financeiro" class="section">
+        <div class="finance-grid">
+          <div class="panel panel-form">
+            <div class="panel-header"><div><p class="eyebrow">Contas a pagar</p><h2>Despesas</h2></div></div>
+            <form id="pagar-form" class="form-grid">
+              <input name="descricao" placeholder="Descricao" required>
+              <input name="categoria" placeholder="Categoria">
+              <input name="valor" type="number" min="0" step="0.01" placeholder="Valor" required>
+              <input name="vencimento" type="date" required>
+              <select name="status"><option value="Pendente">Pendente</option><option value="Pago">Pago</option></select>
+              <button type="submit" class="primary">Salvar registro</button>
+            </form>
+            <div class="table-wrap"><table><thead><tr><th>Descricao</th><th>Categoria</th><th>Vencimento</th><th>Valor</th><th>Status</th><th>Acoes</th></tr></thead><tbody id="pagar-table"></tbody></table></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div><p class="eyebrow">Recebimentos e repasses</p><h2>Visao consolidada</h2></div></div>
+            <div class="summary-card-list" id="finance-summary"></div>
+            <div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Referencia</th><th>Data</th><th>Valor</th><th>Status</th></tr></thead><tbody id="receber-table"></tbody></table></div>
+            <div class="table-wrap"><table><thead><tr><th>Tecnico</th><th>OS vinculada</th><th>Percentual</th><th>Repasse</th><th>Status</th></tr></thead><tbody id="repasse-table"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="notas" class="section">
+        <div class="panel panel-form">
+          <div class="panel-header"><div><p class="eyebrow">Importacao</p><h2>Entrada de notas fiscais</h2></div></div>
+          <div class="form-grid">
+            <input id="nota-import-file" type="file" accept=".xml,.pdf">
+            <button id="nota-import-button" class="primary" type="button">Ler XML ou PDF</button>
+            <button id="nota-import-clear" class="ghost-button" type="button">Limpar leitura</button>
+          </div>
+          <form id="nota-form" class="form-grid" style="margin-top: 16px;">
+            <input name="origemLeitura" placeholder="Origem da leitura">
+            <input name="arquivoNome" placeholder="Arquivo de origem">
+            <input name="chaveAcesso" placeholder="Chave de acesso">
+            <input name="numeroNota" placeholder="Numero da nota">
+            <input name="serie" placeholder="Serie">
+            <input name="protocolo" placeholder="Protocolo">
+            <input name="dataEmissao" type="date" placeholder="Data de emissao">
+            <input name="dataEntrada" type="date" placeholder="Data de entrada">
+            <input name="naturezaOperacao" placeholder="Natureza da operacao">
+            <input name="emitenteNome" placeholder="Emitente" required>
+            <input name="emitenteDocumento" placeholder="CNPJ/CPF do emitente">
+            <input name="destinatarioNome" placeholder="Destinatario">
+            <input name="destinatarioDocumento" placeholder="CNPJ/CPF do destinatario">
+            <input name="produtoCodigo" placeholder="Codigo do produto">
+            <input name="produtoDescricao" placeholder="Descricao do produto">
+            <input name="cfop" placeholder="CFOP">
+            <input name="ncm" placeholder="NCM">
+            <input name="quantidade" type="number" step="0.01" min="0" placeholder="Quantidade">
+            <input name="unidade" placeholder="Unidade">
+            <input name="valorUnitario" type="number" step="0.01" min="0" placeholder="Valor unitario">
+            <input name="valorProduto" type="number" step="0.01" min="0" placeholder="Valor do produto">
+            <input name="valorNota" type="number" step="0.01" min="0" placeholder="Valor total da nota">
+            <input name="placa" placeholder="Placa">
+            <input name="chassi" placeholder="Chassi">
+            <textarea name="observacao" placeholder="Observacoes ou informacoes adicionais da nota"></textarea>
+            <button type="submit" class="primary">Salvar nota</button>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Numero</th><th>Emissao</th><th>Emitente</th><th>Produto</th><th>Total</th><th>Origem</th><th>Acoes</th></tr>
+              </thead>
+              <tbody id="notas-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="repasses" class="section">
+        <div class="panel">
+          <div class="panel-header">
+            <div><p class="eyebrow">Situacao atual</p><h2>Repasses por tecnico</h2></div>
+            <div class="row-actions">
+              <button id="print-repasse-report" class="ghost-button" type="button">Imprimir</button>
+              <button id="open-repasse-modal" class="primary" type="button">Cadastrar repasse</button>
+            </div>
+          </div>
+            <div class="table-actions repasse-filters">
+              <select id="repasse-filter-tecnico"></select>
+              <input id="repasse-filter-data-inicio" type="date">
+              <input id="repasse-filter-data-fim" type="date">
+              <select id="repasse-filter-status">
+                <option value="">Todos os status</option>
+                <option value="Repasse em aberto">Repasse em aberto</option>
+                <option value="Repasse atrasado">Repasse atrasado</option>
+                <option value="Repasse pago">Repasse pago</option>
+              </select>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>Tecnico</th><th>OS</th><th>Valor</th><th>Status</th><th>Ultimo repasse</th><th>Vencimento</th><th>Observacao</th><th>Acoes</th></tr></thead><tbody id="repasses-table"></tbody></table></div>
+        </div>
+      </section>
+
+      <div id="repasse-modal" class="modal hidden">
+        <div class="modal-card">
+          <div class="panel-header">
+            <div><p class="eyebrow">Pagamento de repasses</p><h2>Cadastro manual de repasse</h2></div>
+            <button id="close-repasse-modal" class="ghost-button" type="button">Fechar</button>
+          </div>
+          <form id="repasse-form" class="form-grid">
+            <select name="tecnicoId" id="repasse-tecnico" required></select>
+            <input name="valor" type="number" min="0" step="0.01" placeholder="Valor do repasse" required>
+            <select name="status" required>
+              <option value="Repasse em aberto">Repasse em aberto</option>
+              <option value="Repasse atrasado">Repasse atrasado</option>
+              <option value="Repasse pago">Repasse pago</option>
+            </select>
+            <input name="vencimento" type="date" placeholder="Vencimento">
+            <input name="ultimoRepasseEm" type="date" placeholder="Data do ultimo repasse">
+            <textarea name="observacao" placeholder="Observacao do repasse"></textarea>
+            <button type="submit" class="primary">Salvar registro</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="whatsapp-modal" class="modal hidden">
+        <div class="modal-card modal-card-narrow">
+          <div class="panel-header">
+            <div><p class="eyebrow">Encaminhamento</p><h2>Enviar ordem por WhatsApp</h2></div>
+            <button id="close-whatsapp-modal" class="ghost-button" type="button">Fechar</button>
+          </div>
+          <form id="whatsapp-form" class="form-grid">
+            <select name="contactTarget" id="whatsapp-contact-select" required></select>
+            <input name="customPhone" id="whatsapp-custom-phone" placeholder="Numero manual com DDD">
+            <textarea name="message" id="whatsapp-message" placeholder="Mensagem do WhatsApp" required></textarea>
+            <div class="permission-note">O texto segue pronto para envio. O PDF da OS pode ser gerado aqui e anexado manualmente no WhatsApp.</div>
+            <button id="generate-whatsapp-pdf" class="ghost-button" type="button">Gerar PDF da OS</button>
+            <button type="submit" class="primary">Abrir WhatsApp</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="print-order-modal" class="modal hidden">
+        <div class="modal-card">
+          <div class="panel-header">
+            <div><p class="eyebrow">Impressao da OS</p><h2>Cabecalho da empresa</h2></div>
+            <button id="close-print-order-modal" class="ghost-button" type="button">Fechar</button>
+          </div>
+          <form id="print-order-form" class="form-grid">
+            <input name="printNomeFantasia" placeholder="Nome fantasia">
+            <input name="printRazaoSocial" placeholder="Razao social" required>
+            <input name="printDocumento" placeholder="Documento">
+            <input name="printTelefone" placeholder="Telefone">
+            <input name="printEmail" type="email" placeholder="E-mail">
+            <input name="printCidade" placeholder="Cidade">
+            <textarea name="printEndereco" placeholder="Endereco que sera exibido no cabecalho"></textarea>
+            <div class="permission-note">Os campos iniciam com o cadastro padrao da empresa. Se voce alterar aqui, a mudanca fica gravada somente nesta ordem de servico para impressao.</div>
+            <button type="submit" class="primary">Salvar e imprimir</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="due-order-alert-modal" class="modal hidden">
+        <div class="modal-card modal-card-narrow">
+          <div class="panel-header">
+            <div><p class="eyebrow">Aviso de cobranca</p><h2>Ordens abertas na data prevista</h2></div>
+            <button id="close-due-order-alert-modal" class="ghost-button" type="button">Fechar</button>
+          </div>
+          <div class="form-grid">
+            <div class="permission-note">As ordens abaixo continuam em aberto e chegaram na data prevista de entrega. Cobre o tecnico responsavel.</div>
+            <div id="due-order-alert-list" class="stack-list"></div>
+            <button id="due-order-alert-open-orders" class="primary" type="button">Ir para ordens</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="admin-order-alert-modal" class="modal hidden">
+        <div class="modal-card modal-card-narrow">
+          <div class="panel-header">
+            <div><p class="eyebrow">Nova ordem de servico</p><h2>OS aberta pelo atendimento</h2></div>
+            <button id="close-admin-order-alert-modal" class="ghost-button" type="button">Fechar</button>
+          </div>
+          <div class="form-grid">
+            <div class="permission-note">O atendimento acabou de lancar uma nova ordem de servico. Verifique o acompanhamento abaixo.</div>
+            <div id="admin-order-alert-list" class="stack-list"></div>
+            <button id="admin-order-alert-open-orders" class="primary" type="button">Abrir ordens</button>
+          </div>
+        </div>
+      </div>
+
+      <section id="usuarios" class="section">
+        <div class="panel panel-form">
+          <div class="panel-header"><div><p class="eyebrow">Seguranca</p><h2>Usuarios e perfis</h2></div></div>
+          <form id="usuario-form" class="form-grid">
+            <input name="nome" placeholder="Nome completo" required>
+            <input name="username" placeholder="Login" required>
+            <select name="role" required>
+              <option value="admin">Administrador</option>
+              <option value="atendimento">Atendimento</option>
+              <option value="financeiro">Financeiro</option>
+              <option value="tecnico">Tecnico</option>
+            </select>
+            <input name="senha" type="password" placeholder="Senha">
+            <input name="cidade" placeholder="Cidade liberada">
+            <input name="rota" placeholder="Rota liberada">
+            <select name="ativo"><option value="true">Ativo</option><option value="false">Inativo</option></select>
+            <div class="permission-note">admin ve tudo. Para os demais usuarios, informe a rota ou a cidade permitida. Se a rota estiver preenchida, ela tem prioridade sobre a cidade.</div>
+            <button type="submit" class="primary">Salvar registro</button>
+          </form>
+        </div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Nome</th><th>Login</th><th>Perfil</th><th>Escopo</th><th>Status</th><th>Acoes</th></tr></thead><tbody id="usuarios-table"></tbody></table></div></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

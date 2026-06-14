@@ -1,0 +1,22 @@
+Cadastro de cliente
+os servico
+cadastro de tecnico (grupo de equipamentos)
+cidade
+controle de usuario
+cadastro de equipamento
+alicota do imposto
+
+valor do servico total
+valor dividido por tecnico
+valor abatido aliquota
+valor de aliquota a pagar
+
+
+
+criar na ordem de servico custo peca tecnico e empresa
+
+alterar o nome da empresa para o pdf
+ajustar o valor da msg e do pdf para pegar o valor do servico mais pecas
+
+no tecnico criar cidade e rota
+importar xml
