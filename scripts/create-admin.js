@@ -8,14 +8,20 @@ const password = process.argv[3] || "Resgate@2026!GM";
 const nome = process.argv[4] || "Administrador Resgate";
 
 async function main() {
-  const pool = new Pool({
-    host: process.env.PGHOST || "127.0.0.1",
-    port: Number(process.env.PGPORT || 5432),
-    database: process.env.PGDATABASE || "grupo_moreira",
-    user: process.env.PGUSER || "postgres",
-    password: process.env.PGPASSWORD || "postgres",
-    ssl: process.env.PGSSLMODE === "disable" || !process.env.PGSSLMODE ? false : { rejectUnauthorized: false },
-  });
+  const ssl = process.env.PGSSLMODE === "disable" || !process.env.PGSSLMODE ? false : { rejectUnauthorized: false };
+  const pool = new Pool(process.env.DATABASE_URL
+    ? {
+        connectionString: process.env.DATABASE_URL,
+        ssl,
+      }
+    : {
+        host: process.env.PGHOST || "127.0.0.1",
+        port: Number(process.env.PGPORT || 5432),
+        database: process.env.PGDATABASE || "grupo_moreira",
+        user: process.env.PGUSER || "postgres",
+        password: process.env.PGPASSWORD || "postgres",
+        ssl,
+      });
 
   try {
     const existing = await pool.query(

@@ -5,14 +5,19 @@ const { randomUUID } = require("node:crypto");
 const sslMode = process.env.PGSSLMODE || "disable";
 const ssl = sslMode === "disable" ? false : { rejectUnauthorized: false };
 
-const pool = new Pool({
-  host: process.env.PGHOST || "127.0.0.1",
-  port: Number(process.env.PGPORT || 5432),
-  database: process.env.PGDATABASE || "grupo_moreira",
-  user: process.env.PGUSER || "postgres",
-  password: process.env.PGPASSWORD || "postgres",
-  ssl,
-});
+const pool = new Pool(process.env.DATABASE_URL
+  ? {
+      connectionString: process.env.DATABASE_URL,
+      ssl,
+    }
+  : {
+      host: process.env.PGHOST || "127.0.0.1",
+      port: Number(process.env.PGPORT || 5432),
+      database: process.env.PGDATABASE || "grupo_moreira",
+      user: process.env.PGUSER || "postgres",
+      password: process.env.PGPASSWORD || "postgres",
+      ssl,
+    });
 
 const SESSION_TTL_DAYS = 7;
 
